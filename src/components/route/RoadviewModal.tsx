@@ -66,7 +66,7 @@ export function RoadviewModal({
         // 위치에서 가장 가까운 로드뷰 파노ID 검색
         const pos = new window.kakao.maps.LatLng(position.lat, position.lng);
         
-        roadviewClient.getNearestPanoId(pos, 100, (panoId: string) => {
+        roadviewClient.getNearestPanoId(pos, 100, (panoId: number) => {
           if (panoId) {
             roadview.setPanoId(panoId, pos);
             setIsLoaded(true);
@@ -113,7 +113,7 @@ export function RoadviewModal({
           const point = routePoints[next];
           const pos = new window.kakao.maps.LatLng(point.lat, point.lng);
           
-          roadviewClientRef.current.getNearestPanoId(pos, 100, (panoId: string) => {
+          roadviewClientRef.current.getNearestPanoId(pos, 100, (panoId: number) => {
             if (panoId) {
               roadviewRef.current?.setPanoId(panoId, pos);
             }
@@ -137,7 +137,7 @@ export function RoadviewModal({
     if (roadviewRef.current && roadviewClientRef.current) {
       const pos = new window.kakao.maps.LatLng(point.lat, point.lng);
       
-      roadviewClientRef.current.getNearestPanoId(pos, 100, (panoId: string) => {
+      roadviewClientRef.current.getNearestPanoId(pos, 100, (panoId: number) => {
         if (panoId) {
           roadviewRef.current?.setPanoId(panoId, pos);
         }
